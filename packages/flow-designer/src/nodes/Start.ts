@@ -3,7 +3,7 @@ import { ColorEnum, NodeStateEnum } from "../types/enums";
 import { CircleNode, CircleNodeModel, ConnectRule } from "@logicflow/core";
 class StartModel extends CircleNodeModel {
   setAttributes(): void {
-    this.r = 24;
+    this.r = 20;
     if((this.text && this.text.value == "") || !this.text) {
       this.text.value = "开始";
     }

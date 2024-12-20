@@ -11,8 +11,10 @@
 import { ref } from 'vue';
 import FlowDesigner from '../../packages/index'
 import type { FDHighLightType } from '../../packages/flow-designer/src/types';
+// import FlowDesigner from 'ingenious-flow-designer/packages/index';
+// import type { FDHighLightType } from 'ingenious-flow-designer/packages/flow-designer/src/types';
 import CustomHtml from './CustomHtml';
-import LeaveJson from '../assets/leave1.json'
+import LeaveJson from '../assets/leave.json'
 const theme = {
   activeColor: 'red'
 }

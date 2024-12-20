@@ -1,8 +1,9 @@
 import type { DefineComponent, ExtractPropTypes } from "vue";
-import { MldongFlowDesignerProps } from '../flow-designer/src/types/props.ts'
-type mProps = Partial<ExtractPropTypes<typeof MldongFlowDesignerProps>>
 
-declare module 'mldong-flow-designer-plus' {
+import { IngeniousFlowDesignerProps } from '../flow-designer/src/types/props.ts'
+type mProps = Partial<ExtractPropTypes<typeof IngeniousFlowDesignerProps>>
+
+declare module 'ingenious-flow-designer' {
   const _default: DefineComponent<mProps>
   export default _default
 }

@@ -112,7 +112,7 @@ const graphData = ref({
 #### 只读模式
 ```html
 <template>
-  <MldongFlowDesignerPlus :viewer="true" v-model:value="graphData" />
+  <IngeniousDesignerPlus :viewer="true" v-model:value="graphData" />
 </template>
 <script setup lang="ts">
 import { ref } from 'vue';

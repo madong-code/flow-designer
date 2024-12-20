@@ -1,14 +1,22 @@
-// Custom.ts
-import { h } from "@logicflow/core";
+// SubProcess.ts
+import { GraphModel, h } from "@logicflow/core";
 import { RectResize } from "@logicflow/extension";
-import customSvgStr from '../assets/custom.svg?raw'
+import subProcessSvgStr from '../assets/images/subProcess.svg?raw'
 import { parseSvg } from '../tool'
-import { ColorEnum, NodeStateEnum } from "../types/enums";
-const paths = parseSvg(customSvgStr)
-class CustomModel extends RectResize.model {
+import { ColorEnum, NodeSizeEnum, NodeStateEnum } from "../types/enums";
+const paths = parseSvg(subProcessSvgStr)
+class SubProcessModel extends RectResize.model {
+  constructor(data: any, graphModel: GraphModel) {
+      super(data, graphModel)
+      if (data.properties) {
+          this.width = (data.properties.width ? data.properties.width : NodeSizeEnum.width) as number
+          this.height = (data.properties.height ? data.properties.height :NodeSizeEnum.height) as number
+      }
+  }
+
   setAttributes(): void {
     if((this.text && this.text.value == "") || !this.text) {
-      this.text.value = "自定义任务";
+      this.text.value = "子流程";
     }
   }
   getNodeStyle() {
@@ -26,7 +34,7 @@ class CustomModel extends RectResize.model {
   }
 }
 
-class CustomView extends RectResize.view {
+class SubProcessView extends RectResize.view {
   private getLabelShape() {
     const { model } = this.props;
     const { x, y, width, height } = model;
@@ -72,7 +80,7 @@ class CustomView extends RectResize.view {
 }
 
 export default {
-  type: "custom",
-  view: CustomView,
-  model: CustomModel,
+  type: "sub_process",
+  view: SubProcessView,
+  model: SubProcessModel,
 };

@@ -1,77 +1,77 @@
 
 import LogicFlow from '@logicflow/core';
 import { DndPanel, Control, Menu } from '@logicflow/extension';
-import StartSvg from './../assets/start.svg'
-import UserTaskSvg from './../assets/user-task.svg'
-import CustomSvg from './../assets/custom.svg'
-import EndSvg from './../assets/end.svg'
-import DecisionSvg from './../assets/decision.svg'
-import ForkSvg from './../assets/fork.svg'
-import JoinSvg from './../assets/join.svg'
-import SubProcessSvg from './../assets/subProcess.svg'
+import StartSvg from './../assets/images/start.svg'
+import UserTaskSvg from './../assets/images/user-task.svg'
+import CustomSvg from './../assets/images/custom.svg'
+import EndSvg from './../assets/images/end.svg'
+import DecisionSvg from './../assets/images/decision.svg'
+import ForkSvg from './../assets/images/fork.svg'
+import JoinSvg from './../assets/images/join.svg'
+import SubProcessSvg from './../assets/images/subProcess.svg'
 import { FDControlItem, FDFormItemType, FDPatternItem } from '../types';
 import * as schema from './schema'
 import { NodeTypeEnum } from '../types/enums';
 LogicFlow.use(DndPanel)
 LogicFlow.use(Control)
 LogicFlow.use(Menu)
-const nodes = import.meta.glob('../node/*.ts',{
+const nodes = import.meta.glob('../nodes/*.ts',{
   eager: true
 })
-const edges = import.meta.glob('../edge/*.ts',{
+const edges = import.meta.glob('../edges/*.ts',{
   eager: true
 })
 class Flow {
   dndPanel:Array<FDPatternItem> = []
   static pluginName = 'flow'
-  static defaultEdgeType = 'snaker:transition'
+  static defaultEdgeType = 'ingenious:transition'
   defaultDndPanel: Array<FDPatternItem>= [
     {
       type: 'start',
       text: '开始',
-      label: '开始节点',
+      // label: '开始节点',
       icon: StartSvg,
     },
     {
       type: 'task',
-      label: '用户任务',
+      // label: '用户任务',
       text: '用户任务',
       icon: UserTaskSvg
     },
     {
       type: 'custom',
-      label: '自定义任务',
+      // label: '自定义任务',
       text: '自定义任务',
       icon: CustomSvg
     },
     {
       type: 'decision',
-      label: '条件判断',
+      // label: '条件判断',
       text: '条件判断',
       icon: DecisionSvg
     },
     {
       type: 'fork',
-      label: '分支',
+      // label: '分支',
       text: '分支',
       icon: ForkSvg
     },
     {
       type: 'join',
-      label: '合并',
+      // label: '合并',
       text: '合并',
       icon: JoinSvg
     },
     {
-      type: 'subProcess',
-      label: '子流程',
+      type: 'sub_process',
+      // label: '子流程',
       text: '子流程',
       icon: SubProcessSvg
     },
     {
       type: 'end',
       text: '结束',
-      label: '结束节点',
+      // label: '结束节点',
       icon: EndSvg,
     }
   ]

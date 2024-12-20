@@ -1,14 +1,24 @@
-// Task.ts
+// Custom.ts
 import { h } from "@logicflow/core";
+import { h, type GraphModel } from "@logicflow/core";
 import { RectResize } from "@logicflow/extension";
-import userTaskSvgStr from '../assets/user-task.svg?raw'
+import customSvgStr from '../assets/images/custom.svg?raw'
 import { parseSvg } from '../tool'
-import { ColorEnum, NodeStateEnum } from "../types/enums";
-const paths = parseSvg(userTaskSvgStr)
-class TaskModel extends RectResize.model {
+import { ColorEnum, NodeSizeEnum, NodeStateEnum } from "../types/enums";
+const paths = parseSvg(customSvgStr)
+class CustomModel extends RectResize.model {
+
+  constructor(data: any, graphModel: GraphModel) {
+      super(data, graphModel)
+      if (data.properties) {
+          this.width = (data.properties.width ? data.properties.width : NodeSizeEnum.width) as number
+          this.height = (data.properties.height ? data.properties.height :NodeSizeEnum.height) as number
+      }
+  }
+
   setAttributes(): void {
     if((this.text && this.text.value == "") || !this.text) {
-      this.text.value = "用户任务";
+      this.text.value = "自定义任务";
     }
   }
   getNodeStyle() {
@@ -26,7 +36,7 @@ class TaskModel extends RectResize.model {
   }
 }
 
-class TaskView extends RectResize.view {
+class CustomView extends RectResize.view {
   private getLabelShape() {
     const { model } = this.props;
     const { x, y, width, height } = model;
@@ -72,7 +82,7 @@ class TaskView extends RectResize.view {
 }
 
 export default {
-  type: "task",
-  view: TaskView,
-  model: TaskModel,
+  type: "custom",
+  view: CustomView,
+  model: CustomModel,
 };

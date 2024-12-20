@@ -18,7 +18,7 @@ import { ref } from 'vue';
 import 'ingenious-flow-designer/lib/style.css'
 import type { FDHighLightType } from '../../packages/flow-designer/src/types';
 import CustomHtml from './CustomHtml';
-import LeaveJson from '../assets/leave1.json'
+import LeaveJson from '../assets/leave.json'
 // import MyInput from './MyInput.vue'
 const theme = {
   activeColor: 'red'

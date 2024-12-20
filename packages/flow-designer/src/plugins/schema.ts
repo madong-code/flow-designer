@@ -14,14 +14,14 @@ export const start:FDFormType = {
       placeholder: '请输入唯一编码'
     }
   },{
-    name: "preInterceptors",
+    name: "pre_interceptors",
     label: "前置拦截器",
     component: 'Input',
     componentProps: {
       placeholder: '请输入前置拦截器'
     }
   }, {
-    name: "postInterceptors",
+    name: "post_interceptors",
     label: "后置拦截器",
     component: 'Input',
     componentProps: {
@@ -44,14 +44,14 @@ export const end:FDFormType = {
       placeholder: '请输入唯一编码'
     }
   }, {
-    name: "preInterceptors",
+    name: "pre_interceptors",
     label: "前置拦截器",
     component: 'Input',
     componentProps: {
       placeholder: '请输入前置拦截器'
     }
   }, {
-    name: "postInterceptors",
+    name: "post_interceptors",
     label: "后置拦截器",
     component: 'Input',
     componentProps: {
@@ -75,21 +75,21 @@ export const task:FDFormType = {
       placeholder: '请输入唯一编码'
     }
   }, {
-    name: "displayName",
+    name: "display_name",
     label: "显示名称",
     component: 'Input',
     componentProps: {
       placeholder: '请输入显示名称'
     }
   }, {
-    name: "preInterceptors",
+    name: "pre_interceptors",
     label: "前置拦截器",
     component: 'Input',
     componentProps: {
       placeholder: '请输入前置拦截器'
     }
   }, {
-    name: "postInterceptors",
+    name: "post_interceptors",
     label: "后置拦截器",
     component: 'Input',
     componentProps: {
@@ -111,14 +111,14 @@ export const task:FDFormType = {
       placeholder: '请输入参与人'
     }
   }, {
-    name: "assignmentHandler",
+    name: "assignment_handler",
     label: "参与人处理类",
     component: 'Input',
     componentProps: {
       placeholder: '请输入参与人处理类'
     }
   }, {
-    name: "taskType",
+    name: "task_type",
     label: "任务类型",
     component: 'Select',
     componentProps: {
@@ -135,7 +135,7 @@ export const task:FDFormType = {
       ]
     }
   }, {
-    name: "performType",
+    name: "perform_type",
     label: "参与类型",
     component: 'Select',
     componentProps: {
@@ -152,28 +152,28 @@ export const task:FDFormType = {
       ]
     }
   }, {
-    name: "reminderTime",
+    name: "reminder_time",
     label: "提醒时间",
     component: 'Input',
     componentProps: {
       placeholder: '请输入提醒时间'
     }
   }, {
-    name: "reminderRepeat",
+    name: "reminder_repeat",
     label: "重复提醒间隔",
     component: 'Input',
     componentProps: {
       placeholder: '请输入重复提醒间隔'
     }
   }, {
-    name: "expireTime",
+    name: "expire_time",
     label: "期待完成时间",
     component: 'Input',
     componentProps: {
       placeholder: '请输入期待完成时间'
     }
   }, {
-    name: "autoExecute",
+    name: "auto_execute",
     label: "是否自动完成",
     component: 'Select',
     componentProps: {
@@ -221,42 +221,42 @@ export const process: FDFormType = {
       placeholder: '请输入流程定义唯一编码'
     }
   }, {
-    name: "displayName",
+    name: "display_name",
     label: "流程定义显示名称",
     component: 'Input',
     componentProps: {
       placeholder: '请输入流程定义显示名称'
     }
   },{
-    name: "expireTime",
+    name: "expire_time",
     label: "期望完成时间",
     component: 'Input',
     componentProps: {
       placeholder: '请输入期望完成时间'
     }
   },{
-    name: "instanceUrl",
+    name: "instance_url",
     label: "实例启动Ur",
     component: 'Input',
     componentProps: {
       placeholder: '请输入实例启动Ur'
     }
   },{
-    name: "instanceNoClass",
+    name: "instance_no_class",
     label: "实例编号生成类",
     component: 'Input',
     componentProps: {
       placeholder: '请输入实例编号生成类'
     }
   },{
-    name: "preInterceptors",
+    name: "pre_interceptors",
     label: "前置拦截器",
     component: 'Input',
     componentProps: {
       placeholder: '请输入前置拦截器'
     }
   }, {
-    name: "postInterceptors",
+    name: "post_interceptors",
     label: "后置拦截器",
     component: 'Input',
     componentProps: {
@@ -274,7 +274,7 @@ export const subProcess: FDFormType = {
       placeholder: '请输入流程定义唯一编码'
     }
   }, {
-    name: "displayName",
+    name: "display_name",
     label: "流程定义显示名称",
     component: 'Input',
     componentProps: {
@@ -313,7 +313,7 @@ export const decision: FDFormType = {
       placeholder: '请输入决策表达式'
     }
   },{
-    name: "handleClass",
+    name: "handle_class",
     label: "处理类",
     component: 'Input',
     componentProps: {
@@ -327,7 +327,7 @@ export const decision: FDFormType = {
       placeholder: '请输入类路径'
     }
   },{
-    name: "methodName",
+    name: "method_name",
     label: "方法名",
     component: 'Input',
     componentProps: {
@@ -341,14 +341,14 @@ export const decision: FDFormType = {
       placeholder: '请输入参数变量'
     }
   },{
-    name: "preInterceptors",
+    name: "pre_interceptors",
     label: "前置拦截器",
     component: 'Input',
     componentProps: {
       placeholder: '请输入前置拦截器'
     }
   }, {
-    name: "postInterceptors",
+    name: "post_interceptors",
     label: "后置拦截器",
     component: 'Input',
     componentProps: {
@@ -388,7 +388,7 @@ export const custom: FDFormType = {
       placeholder: '请输入唯一编码'
     }
   }, {
-    name: "displayName",
+    name: "display_name",
     label: "显示名称",
     component: 'Input',
     componentProps: {
@@ -402,7 +402,7 @@ export const custom: FDFormType = {
       placeholder: '请输入类路径'
     }
   },{
-    name: "methodName",
+    name: "method_name",
     label: "方法名",
     component: 'Input',
     componentProps: {
@@ -416,14 +416,14 @@ export const custom: FDFormType = {
       placeholder: '请输入参数变量'
     }
   },{
-    name: "preInterceptors",
+    name: "pre_interceptors",
     label: "前置拦截器",
     component: 'Input',
     componentProps: {
       placeholder: '请输入前置拦截器'
     }
   }, {
-    name: "postInterceptors",
+    name: "post_interceptors",
     label: "后置拦截器",
     component: 'Input',
     componentProps: {
@@ -442,7 +442,7 @@ export const edge: FDFormType = {
       placeholder: '请输入唯一编码'
     }
   }, {
-    name: "displayName",
+    name: "display_name",
     label: "显示名称",
     component: 'Input',
     componentProps: {

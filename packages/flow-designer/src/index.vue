@@ -8,18 +8,18 @@ import { onMounted, ref, watch } from 'vue';
 
 const container = ref<HTMLElement>()
 import LogicFlow from "@logicflow/core";
-import "@logicflow/core/dist/style/index.css";
-import '@logicflow/extension/lib/style/index.css'
-import Flow from './plugins/Flow';
-import './plugins/flow.css'
+import "@logicflow/core/lib/style/index.css";
+import "@logicflow/extension/lib/style/index.css";
+import Flow from './plugins/flow';
+import './assets/styles/flow.css'
 import type {  FDHighLightType } from './types';
-import { MldongFlowDesignerProps } from './types/props'
+import { IngeniousFlowDesignerProps } from './types/props'
 import { NodeStateEnum } from './types/enums';
 import MDrawer from './ui/drawer';
 import MModal from './ui/modal';
 const drawerRef = ref()
 const modalRef = ref()
-const props = defineProps(MldongFlowDesignerProps)
+const props = defineProps(IngeniousFlowDesignerProps)
 LogicFlow.use(Flow, {
   ...props,
   drawerRef,
@@ -27,6 +27,7 @@ LogicFlow.use(Flow, {
 });
 const emits = defineEmits(['update:value', 'on-init', 'on-render', 'on-save'])
 const lfInstance = ref();
+
 /**
  * 设置高亮数据
  * @param data 
@@ -36,24 +37,24 @@ const setHighLight = (data: FDHighLightType) =>{
   const lf = lfInstance.value;
   if(!lf) return;
   // 设置历史节点state属性为history
-  if(Array.isArray(data.historyNodeNames) && data.historyNodeNames.length) {
-    data.historyNodeNames.forEach(nodeId=>{
+  if(Array.isArray(data.history_node_names) && data.history_node_names.length) {
+    data.history_node_names.forEach(nodeId=>{
       lf.getNodeModelById(nodeId)?.setProperties({
         state: NodeStateEnum.history,
       });
     })
   }
   // 设置历史边state属性为history
-  if(Array.isArray(data.historyEdgeNames) &&data.historyEdgeNames.length) {
-    data.historyEdgeNames.forEach(edgeId=>{
+  if(Array.isArray(data.history_edge_names) &&data.history_edge_names.length) {
+    data.history_edge_names.forEach(edgeId=>{
       lf.getEdgeModelById(edgeId)?.setProperties({
       state: NodeStateEnum.history,
     });
     })
   }
   // 设置活跃节点state属性为active
-  if(Array.isArray(data.activeNodeNames) && data.activeNodeNames.length) {
-    data.activeNodeNames.forEach(nodeId=>{
+  if(Array.isArray(data.active_node_names) && data.active_node_names.length) {
+    data.active_node_names.forEach(nodeId=>{
       lf.getNodeModelById(nodeId)?.setProperties({
         state: NodeStateEnum.active,
       });

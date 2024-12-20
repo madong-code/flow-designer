@@ -1,16 +1,29 @@
-// Decision.ts
+// End.ts
 import { ColorEnum, NodeStateEnum } from "../types/enums";
-import { DiamondNode, DiamondNodeModel, h } from "@logicflow/core";
-import decisionQSvgStr from '../assets/decision-cha.svg?raw'
+import { CircleNode, CircleNodeModel, ConnectRule, h } from "@logicflow/core";
+import endQSvgStr from '../assets/images/end-q.svg?raw'
 import { parseSvg } from '../tool'
-const paths = parseSvg(decisionQSvgStr)
-class DecisionModel extends DiamondNodeModel {
+const paths = parseSvg(endQSvgStr)
+class EndModel extends CircleNodeModel {
   setAttributes(): void {
-    this.text.value = "";
-    this.rx = 28;
-    this.ry = 28;
+    this.r = 20;
+    if((this.text && this.text.value == "") || !this.text) {
+      this.text.value = "结束";
+    }
+    if(this.text) {
+      this.text.x = this.x
+      this.text.y = this.y + this.height / 2 + 12
+    }
     this.text.draggable = false;
     this.text.editable = false;
+  }
+  getConnectedSourceRules(): ConnectRule[] {
+    const rules = super.getConnectedSourceRules();
+    rules.push({
+      message: "结束节点不能是边的开始节点",
+      validate: () => false
+    });
+    return rules;
   }
   getNodeStyle() {
     const theme = this.graphModel.props.theme;
@@ -27,7 +40,7 @@ class DecisionModel extends DiamondNodeModel {
   }
 }
 
-class DecisionView extends DiamondNode {
+class EndView extends CircleNode {
   private getLabelShape() {
     const { model } = this.props;
     const { x, y} = model;
@@ -64,7 +77,7 @@ class DecisionView extends DiamondNode {
 }
 
 export default {
-  type: "decision",
-  view: DecisionView,
-  model: DecisionModel,
+  type: "end",
+  view: EndView,
+  model: EndModel,
 };

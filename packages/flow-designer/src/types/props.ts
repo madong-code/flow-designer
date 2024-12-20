@@ -4,7 +4,7 @@ import { FDConfigData, FDThemeConfig, FDHighLightType, FDPatternItem, FDControlI
 /**
  * 组件属性
  */
-export const  MldongFlowDesignerProps = {
+export const  IngeniousFlowDesignerProps = {
   value: {
     type: Object as PropType<FDConfigData>,
     default() {
@@ -63,11 +63,11 @@ export const  MldongFlowDesignerProps = {
   },
   defaultEdgeType: { // 默认边
     type: String,
-    default: 'snaker:transition'
+    default: 'ingenious:transition'
   },
-  typePrefix: { // 自定义节点/边类型前缀,如snaker:task,snaker:transition，只是snaker:则为前辍
+  typePrefix: { // 自定义节点/边类型前缀,如ingenious:task,ingenious:transition，只是ingenious:则为前辍
     type: String,
-    default: 'snaker:'
+    default: 'ingenious:'
   },
   viewer: { // 是否查看模式
     type: Boolean,

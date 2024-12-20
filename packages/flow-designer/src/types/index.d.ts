@@ -6,12 +6,13 @@ import { VNode, PropType } from "vue";
  */
 export declare type FDConfigData = {
   name?: string; // 唯一编码-流程名称
-  displayName?: string; // 流程显示名称
+  display_name?: string; // 流程显示名称
   type?: string; // 流程类型
-  instanceUrl?: string; // 启动实例要填写的表单key
-  expireTime?: string; // 期待完成时间变量key
-  instanceNoClass?: string; // xx.DefaultNoGenerator	实例编号生成器实现类
+  instance_url?: string; // 启动实例要填写的表单key
+  expire_time?: string; // 期待完成时间变量key
+  instance_no_class?: string; // DefaultNoGenerator	实例编号生成器实现类
 } & GraphConfigData
+
 /**
  * 主题颜色配置
  */
@@ -26,10 +27,11 @@ export declare type FDThemeConfig = {
  * 高亮数据类型
  */
 export declare type FDHighLightType = {
-  historyNodeNames?: Array<string>; // 历史节点名称
-  historyEdgeNames?: Array<string>; // 历史边名称
-  activeNodeNames?: Array<string>; // 活跃节点名称
+  history_node_names?: Array<string>; // 历史节点名称
+  history_edge_names?: Array<string>; // 历史边名称
+  active_node_names?: Array<string>; // 活跃节点名称
 }
+
 /**
  * 拖拽面板数据类型
  */
@@ -47,6 +49,7 @@ export declare type FDPatternItem = {
   nodeClick?: (e: any) => void;
   form?: FDFormType; // 表单配置
 };
+
 /**
  * 表单数据类型
  */
@@ -54,6 +57,7 @@ export declare type FDFormType = {
   labelWidth?: string;
   formItems: Array<FDFormItemType>;
 } 
+
 /**
  * 表单项数据类型
  */

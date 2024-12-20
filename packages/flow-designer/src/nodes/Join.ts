@@ -1,14 +1,14 @@
-// Fork.ts
+// Join.ts
 import { ColorEnum, NodeStateEnum } from "../types/enums";
 import { DiamondNode, DiamondNodeModel, h } from "@logicflow/core";
-import forkSvgStr from '../assets/fork.svg?raw'
+import joinSvgStr from '../assets/images/join.svg?raw'
 import { parseSvg } from '../tool'
-const paths = parseSvg(forkSvgStr)
-class ForkModel extends DiamondNodeModel {
+const paths = parseSvg(joinSvgStr)
+class JoinModel extends DiamondNodeModel {
   setAttributes(): void {
     this.text.value = "";
-    this.rx = 28;
-    this.ry = 28;
+    this.rx = 20;
+    this.ry = 20;
     this.text.draggable = false;
     this.text.editable = false;
   }
@@ -27,12 +27,12 @@ class ForkModel extends DiamondNodeModel {
   }
 }
 
-class ForkView extends DiamondNode {
+class JoinView extends DiamondNode {
   private getLabelShape() {
     const { model } = this.props;
     const { x, y} = model;
     const style = model.getNodeStyle();
-    const innerWH = 28;
+    const innerWH = 20;
     return h(
       "svg",
       {
@@ -64,7 +64,7 @@ class ForkView extends DiamondNode {
 }
 
 export default {
-  type: "fork",
-  view: ForkView,
-  model: ForkModel,
+  type: "join",
+  view: JoinView,
+  model: JoinModel,
 };

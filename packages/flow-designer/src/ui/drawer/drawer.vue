@@ -60,7 +60,7 @@
 import { computed, PropType, reactive, ref, watch } from 'vue';
 import UIAdapter from '../UIAdapter';
 import { FDFormType } from '../../types';
-import QuestionSvg from '../../assets/question.svg'
+import QuestionSvg from '../../assets/images/question.svg'
 
 const visible = ref(false)
 const props = defineProps({
@@ -117,7 +117,7 @@ defineExpose({
           if(item.name == 'name') {
           // 如果为唯一编码，则修改节点id
             lf.changeEdgeId(o, n);
-          } else if(item.name == 'displayName') {
+          } else if(item.name == 'display_name') {
             // 如果为显示名称，则修改节点显示名称
             lf.updateText(formState.name, n);
           } else {
@@ -131,7 +131,7 @@ defineExpose({
           // 如果为唯一编码，则修改节点id
             const lf = currentData.value.lf
             lf.changeNodeId(o, n);
-          } else if(item.name == 'displayName') {
+          } else if(item.name == 'display_name') {
             // 如果为显示名称，则修改节点显示名称
             const lf = currentData.value.lf
             lf.updateText(formState.name, n);
@@ -176,7 +176,7 @@ defineExpose({
       // 赋值唯一编码
       formState.name = e.data.id
       // 赋值显示名称
-      formState.displayName = e.data.text?.value
+      formState.display_name = e.data.text?.value
       // 赋值业务属性
       Object.keys(e.data.properties || {}).forEach(key=>{
         formState[key] = e.data.properties[key]
