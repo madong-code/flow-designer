@@ -1,8 +1,4 @@
 <template>
-  <!-- <button @click="handleClick">设置高亮</button> -->
-  <!-- <pre>
-    {{ graphData }}
-  </pre> -->
   <FlowDesigner
   v-model:value="graphData" 
   :theme="theme"
@@ -14,12 +10,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import FlowDesigner from '../../packages/index'
-// import FlowDesigner from 'mldong-flow-designer-plus'
-// import 'mldong-flow-designer-plus/lib/style.css'
 import type { FDHighLightType } from '../../packages/flow-designer/src/types';
 import CustomHtml from './CustomHtml';
-import LeaveJson from '../assets/leave.json'
-// import MyInput from './MyInput.vue'
+import LeaveJson from '../assets/leave1.json'
 const theme = {
   activeColor: 'red'
 }
@@ -82,12 +75,13 @@ const highLightData = ref<FDHighLightType>()
 //         console.log(lf.getGraphData())
 //       },
 //     },]
+
 const graphData = ref(LeaveJson);
   // const handleClick = () =>{
   //   highLightData.value = {
-  //     "historyNodeNames": ["1"],
-  //     "historyEdgeNames": ["1-2"],
-  //     "activeNodeNames": ["2"]
+  //     "history_node_names": ["1"],
+  //     "history_edge_names": ["1-2"],
+  //     "active_node_names": ["2"]
   //   }
   // }
   const handleInit = (lf: any) => {

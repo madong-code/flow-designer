@@ -1,7 +1,7 @@
 {
-  "name": "mldong-flow-designer-plus",
+  "name": "ingenious-flow-designer",
   "private": false,
-  "version": "1.0.14",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -18,13 +18,13 @@
     "Element Plus",
     "Ant Design of Vue3"
   ],
-  "main": "lib/mldong-flow-designer-plus.umd.cjs",
+  "main": "lib/ingenious-flow-designer.umd.cjs",
   "types": "packages/types/index.d.ts",
-  "author": "mldong",
+  "author": "Mr.April",
   "license": "Apache License 2.0",
-  "homepage": "https://gitee.com/mldong/flow-designer",
+  "homepage": "https://gitee.com/motion-code/flow-designer",
   "bugs": {
-    "url": "https://gitee.com/mldong/flow-designer/issues"
+    "url": "https://gitee.com/motion-code/issues"
   },
   "files": [
     "lib",

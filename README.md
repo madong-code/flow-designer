@@ -1,7 +1,8 @@
-# mldong-flow-designer-plus
-本项目包含了作者为B站课堂视频[《工作流设计器开发最佳实践》](https://www.bilibili.com/cheese/play/ss24484)的过程源码。教程中开发的组件也可用于实际生产环境中。以下是和使用文档和课程章节说明。
+# ingenious-flow-designer-plus
+
+
 ## 实战项目
-[演示地址](https://flow-pro.mldong.com/)
+[演示地址](http://antd-vben5-pro.madong.tech/)
 
 账号/密码：admin/123456
 
@@ -10,20 +11,20 @@
 ### 兼容性注意
 * 因Vite 需要 Node.js 版本 18+ 或 20+。当你的包管理器发出警告时，请注意升级你的 Node 版本。
 * 本项目是在 Node.js 版本 16+的环境下测试通过。
+
 ### 下载
 ```shell
-git clone https://gitee.com/mldong/flow-designer.git
+git clone https://gitee.com/motion-code/flow-designer.git
 ```
 ### 安装
 ```shell
-yarn add mldong-flow-designer-plus --registry=https://registry.npmmirror.com
-# 或者
-npm install mldong-flow-designer-plus --registry=https://registry.npmmirror.com 
+npm install ingenious-flow-designer-plus --registry=https://registry.npmmirror.com 
 ```
+
 ### 全局注册
 ```javascript
 import { createApp } from 'vue'
-import FlowDesigner from 'mldong-flow-designer-plus'
+import FlowDesigner from 'ingenious-flow-designer'
 import 'mldong-flow-designer-plus/lib/style.css'
 const app = createApp(App)
 // 注：uiLibrary和当前项目使用的UI库保持一致
@@ -39,45 +40,45 @@ app.use(FlowDesigner,{
 #### 编辑模式
 ```html
 <template>
-  <MldongFlowDesignerPlus v-model:value="graphData" />
+  <IngeniousFlowDesigner v-model:value="graphData" />
 </template>
 <script setup lang="ts">
 import { ref } from 'vue';
 const graphData = ref({
     name: 'leave1',
-    displayName: '请假流程',
-    postInterceptors: "leave_postInterceptors",
+    display_name: '请假流程',
+    post_interceptors: "leave_post_interceptors",
     nodes: [
       {
         id: "1",
-        type: "snaker:start",
+        type: "ingenious:start",
         x: 100,
         y: 100,
         properties: {
           // state: 'history'
-          postInterceptors: "start_postInterceptors"
+          post_interceptors: "start_post_interceptors"
         }
       },
       {
         id: "2",
-        type: "snaker:task",
+        type: "ingenious:task",
         x: 300,
         y: 200,
         text: "节点2",
         properties: {
           // state: 'active'
           form: 'leaveForm',
-          postInterceptors: "task_postInterceptors"
+          post_interceptors: "task_post_interceptors"
         }
       },
       {
         id: "3",
-        type: "snaker:end",
+        type: "ingenious:end",
         x: 500,
         y: 600,
         text: "结束",
         properties: {
-          postInterceptors: "end_postInterceptors"
+          post_interceptors: "end_post_interceptors"
         }
       },
     ],
@@ -86,22 +87,22 @@ const graphData = ref({
         id: "1-2",
         sourceNodeId: "1",
         targetNodeId: "2",
-        type: "snaker:transition",
+        type: "ingenious:transition",
         text: "连线",
         properties: {
           // state: 'history'
-          expr: "${a} == 1"
+          expr: "$a == 1"
         }
       },
       {
         id: "2-3",
         sourceNodeId: "2",
         targetNodeId: "3",
-        type: "snaker:transition",
+        type: "ingenious:transition",
         text: "连线2",
         properties: {
           // state: 'history'
-          expr: "${a} == 2"
+          expr: "$a == 2"
         }
       },
     ],
@@ -117,39 +118,39 @@ const graphData = ref({
 import { ref } from 'vue';
 const graphData = ref({
     name: 'leave1',
-    displayName: '请假流程',
-    postInterceptors: "leave_postInterceptors",
+    display_name: '请假流程',
+    post_interceptors: "leave_post_interceptors",
     nodes: [
       {
         id: "1",
-        type: "snaker:start",
+        type: "ingenious:start",
         x: 100,
         y: 100,
         properties: {
           // state: 'history'
-          postInterceptors: "start_postInterceptors"
+          post_interceptors: "start_post_interceptors"
         }
       },
       {
         id: "2",
-        type: "snaker:task",
+        type: "ingenious:task",
         x: 300,
         y: 200,
         text: "节点2",
         properties: {
           // state: 'active'
           form: 'leaveForm',
-          postInterceptors: "task_postInterceptors"
+          post_interceptors: "task_post_interceptors"
         }
       },
       {
         id: "3",
-        type: "snaker:end",
+        type: "ingenious:end",
         x: 500,
         y: 600,
         text: "结束",
         properties: {
-          postInterceptors: "end_postInterceptors"
+          post_interceptors: "end_post_interceptors"
         }
       },
     ],
@@ -158,7 +159,7 @@ const graphData = ref({
         id: "1-2",
         sourceNodeId: "1",
         targetNodeId: "2",
-        type: "snaker:transition",
+        type: "ingenious:transition",
         text: "连线",
         properties: {
           // state: 'history'
@@ -169,7 +170,7 @@ const graphData = ref({
         id: "2-3",
         sourceNodeId: "2",
         targetNodeId: "3",
-        type: "snaker:transition",
+        type: "ingenious:transition",
         text: "连线2",
         properties: {
           // state: 'history'
@@ -196,9 +197,10 @@ const graphData = ref({
 | modalWidth | String | Number | 60% | 弹窗宽度 |
 | processForm | FDFormType | - | 流程表单配置 |
 | edgeForm | FDFormType | - | 边表单配置 |
-| defaultEdgeType | string | snaker:transition | 默认边 |
-| typePrefix | string | snaker: | 自定义节点/边类型前缀 |
+| defaultEdgeType | string | ingenious:transition | 默认边 |
+| typePrefix | string | ingenious: | 自定义节点/边类型前缀 |
 | viewer | boolean | false | 是否查看模式 |
+
 #### FDThemeConfig
 ```typescript
 export declare type FDThemeConfig = {
@@ -212,9 +214,9 @@ export declare type FDThemeConfig = {
 #### FDHighLightType
 ```typescript
 export declare type FDHighLightType = {
-  historyNodeNames?: Array<string>; // 历史节点名称
-  historyEdgeNames?: Array<string>; // 历史边名称
-  activeNodeNames?: Array<string>; // 活跃节点名称
+  history_node_names?: Array<string>; // 历史节点名称
+  history_edge_names?: Array<string>; // 历史边名称
+  active_node_names?: Array<string>; // 活跃节点名称
 }
 ```
 #### FDPatternItem
@@ -272,107 +274,3 @@ export declare type FDFormItemType = {
 | on-init | 初始化事件 | (lf: any) => void |
 | on-render | 渲染事件 | (lf: any) => void |
 | on-save | 控制面板保存事件 | (graphData: any) => void |
-
-## 课程章节
-* 第一章·基础篇
-   - 搭建Vue3脚手架工程
-   - 改造成Vue3组件库目录结构
-   - 集成LogicFlow
-   - 自定义节点初探
-   - 自定义svg节点
-   - 自定义html节点
-   - 自定义vue节点
-   - 自定义vue节点优化
-   - 自定义边
-   - 主题配置
-   - 拖拽面板
-   - 控制面板
-* 第二章·进阶篇
-   - 事件监听
-   - 自定义事件
-   - 数据转换 Adapter
-   - 自定义插件初探
-   - 自定义插件属性配置
-   - svg图标处理(一)
-   - svg图标处理(二)
-* 第三章·实现篇·组件初探
-   - 流程设计器组件初步设计
-   - 流程设计器数据双向绑定实现
-   - 流程设计器配置数据类型定义
-   - 流程设计器节点高亮实现
-   - 流程设计器边高亮实现
-   - 流程设计器高亮主题配置
-   - 流程设计器设置高亮属性
-   - 流程设计器高亮属性配置实现
-* 第四章·实现篇·拖拽面板
-   - 拖拽元素·开始节点
-   - 拖拽元素·结束节点
-   - 开始节点和结束节点边连接规则
-   - 拖拽元素·自定义任务节点
-   - 拖拽元素·条件判断节点
-   - 拖拽元素·分支与合并节点
-   - 拖拽元素·子流程节点
-   - 拖拽面板组件配置项·初探
-   - 拖拽面板组件配置项·属性覆盖及隐藏控制
-   - 拖拽面板组件配置项·节点事件
-   - 拖拽面板组件配置项·边事件
-   - 初始化事件注册自定义节点
-   - 拖拽元素排序
-* 第五章·实现篇·UI适配
-   - UI适配·初探
-   - UI适配·Button组件(一)
-   - UI适配·Button组件(二)
-   - 增加UI适配器类
-   - UI适配器优化
-   - UI适配注意事项
-   - UI适配·抽屉组件初探
-   - UI适配·抽屉组件和节点边事件处理
-   - UI适配·抽屉组件动态标题
-   - UI适配·抽屉组件动态标题优化
-   - UI适配·抽屉组件宽度配置
-   - UI适配·antd表单
-   - UI适配·element-plus表单
-* 第六章·实现篇·元数据表单
-   - 元数据表单·简单数据结构
-   - 元数据表单·开始节点和结束节点
-   - 元数据表单·用户任务节点(一)
-   - 元数据表单·用户任务节点(二)
-   - 元数据表单·labelWidth属性处理
-   - 元数据表单·其它拖拽节点
-   - 元数据表单·流程表单和自定义配置
-   - 元数据表单·自定义渲染函数
-   - 元数据表单·自定义函数之v-model
-   - 元数据表单·自定义组件实现v-model
-   - 元数据表单·边表单和自定义配置
-* 第七章·实现篇·流程图数据
-   - 流程图数据·节点和边表单赋值
-   - 流程图数据·流程表单赋值
-   - 流程图数据·表单数据变化监听处理初探
-   - 流程图数据·表单数据变化监听处理优化
-   - 流程图数据·流程表单数据变化监听处理
-   - 流程图数据·修复上一步下一步bug
-* 第八章·实现篇·控制面板
-   - 控制面板·配置化初探
-   - 控制面板·配置化实现
-   - 控制面板·自定义图标
-   - 控制面板·查看流程数据弹窗适配
-   - 控制面板·查看流程数据
-   - 控制面板·查看流程数据复制
-   - 控制面板·导入流程数据弹窗
-   - 控制面板·导入流程数据逻辑处理
-   - 控制面板·设置高亮数据
-   - 控制面板·导入和高亮UI适配
-   - 控制面板·保存按钮逻辑处理
-   - 控制面板·清空逻辑处理
-* 第九章·打包部署篇
-   - 打包发布篇·初探
-   - 打包发布篇·云效流水线(一)
-   - 打包发布篇·云效流水线(三)
-   - 打包发布篇·依赖包安装测试
-   - 打包发布篇·svg转base64处理
-   - 打包发布篇·本地包调试
-   - 打包发布篇·本地包调试错误修复
-   - 打包发布篇·组件类型推导配置
-   - 打包发布篇·组件类型推导之代码提示
-   - 打包发布篇·组件定义类型导出
-   - 打包发布篇·修复1.0.4版编译失败bug
