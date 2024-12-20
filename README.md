@@ -277,5 +277,7 @@ export declare type FDFormItemType = {
 
 
 ## 致谢
-本项目受到了[mldong](https://gitee.com/mldong/flow-designer)的启发和/或基于其代码/理念。感谢作者的辛勤工作和无私奉献。
+- 本项目受到了[https://gitee.com/mldong/flow-designer](https://gitee.com/mldong/flow-designer)的启发和/或基于其代码/理念适配支持ingenious工作流引擎。感谢mldong作者的辛勤工作和无私奉献。
+- 课堂视频《工作流设计器开发最佳实践》(https://www.bilibili.com/cheese/play/ss24484)
+
 
