@@ -1,4 +1,4 @@
-# ingenious-flow-designer-plus
+# ingenious-flow-designer
 
 
 ## 实战项目
@@ -18,7 +18,7 @@ git clone https://gitee.com/motion-code/flow-designer.git
 ```
 ### 安装
 ```shell
-npm install ingenious-flow-designer-plus --registry=https://registry.npmmirror.com 
+npm install ingenious-flow-designer --registry=https://registry.npmmirror.com 
 ```
 
 ### 全局注册
@@ -274,3 +274,8 @@ export declare type FDFormItemType = {
 | on-init | 初始化事件 | (lf: any) => void |
 | on-render | 渲染事件 | (lf: any) => void |
 | on-save | 控制面板保存事件 | (graphData: any) => void |
+
+
+## 致谢
+本项目受到了[mldong](https://gitee.com/mldong/flow-designer)的启发和/或基于其代码/理念。感谢作者的辛勤工作和无私奉献。
+
