@@ -25,7 +25,7 @@ npm install ingenious-flow-designer --registry=https://registry.npmmirror.com
 ```javascript
 import { createApp } from 'vue'
 import FlowDesigner from 'ingenious-flow-designer'
-import 'mldong-flow-designer-plus/lib/style.css'
+import 'ingenious-flow-designer/lib/style.css'
 const app = createApp(App)
 // 注：uiLibrary和当前项目使用的UI库保持一致
 // 如果为局部注册，则需要指定uiLibrary
