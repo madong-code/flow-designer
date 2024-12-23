@@ -1,6 +1,7 @@
 # ingenious-flow-designer
 
 
+
 ## 实战项目
 [演示地址](http://antd-vben5-pro.madong.tech/)
 
@@ -14,7 +15,7 @@
 
 ### 下载
 ```shell
-git clone https://gitCode.com/motion-code/flow-designer.git
+git clone https://gitcode.com/motion-code/flow-designer.git
 git clone https://gitee.com/motion-code/flow-designer.git
 ```
 
@@ -281,7 +282,7 @@ export declare type FDFormItemType = {
 
 
 ## 致谢
-- 本项目深受[https://gitCode.com/mldong/flow-designer](https://gitee.com/mldong/flow-designer)项目的启发，并/或在其卓越的代码基础与先进理念上进行了适配与优化，以更好地支持ingenious工作流引擎。衷心感谢mldong作者的辛勤耕耘与无私奉献，他们的努力为我们项目的成功奠定了坚实的基础。
+- 本项目深受[https://gitcode.com/mldong/flow-designer](https://gitee.com/mldong/flow-designer)项目的启发，并/或在其卓越的代码基础与先进理念上进行了适配与优化，以更好地支持ingenious工作流引擎。衷心感谢mldong作者的辛勤耕耘与无私奉献，他们的努力为我们项目的成功奠定了坚实的基础。
 - 课堂视频《工作流设计器开发最佳实践》(https://www.bilibili.com/cheese/play/ss24484)
 
 
