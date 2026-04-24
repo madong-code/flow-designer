@@ -1,11 +1,10 @@
 // Task.ts
-import { GraphModel, h } from "@logicflow/core";
-import { RectResize } from "@logicflow/extension";
+import { GraphModel, h, RectNode, RectNodeModel } from "@logicflow/core";
 import userTaskSvgStr from '../assets/images/user-task.svg?raw'
 import { parseSvg } from '../tool'
 import { ColorEnum, NodeSizeEnum, NodeStateEnum } from "../types/enums";
 const paths = parseSvg(userTaskSvgStr)
-class TaskModel extends RectResize.model {
+class TaskModel extends RectNodeModel {
   constructor(data: any, graphModel: GraphModel) {
       super(data, graphModel)
       if (data.properties) {
@@ -34,7 +33,7 @@ class TaskModel extends RectResize.model {
   }
 }
 
-class TaskView extends RectResize.view {
+class TaskView extends RectNode {
   private getLabelShape() {
     const { model } = this.props;
     const { x, y, width, height } = model;

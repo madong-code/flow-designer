@@ -1,12 +1,10 @@
 // Custom.ts
-import { h } from "@logicflow/core";
-import { h, type GraphModel } from "@logicflow/core";
-import { RectResize } from "@logicflow/extension";
+import { h, type GraphModel, RectNode, RectNodeModel } from "@logicflow/core";
 import customSvgStr from '../assets/images/custom.svg?raw'
 import { parseSvg } from '../tool'
 import { ColorEnum, NodeSizeEnum, NodeStateEnum } from "../types/enums";
 const paths = parseSvg(customSvgStr)
-class CustomModel extends RectResize.model {
+class CustomModel extends RectNodeModel {
 
   constructor(data: any, graphModel: GraphModel) {
       super(data, graphModel)
@@ -36,7 +34,7 @@ class CustomModel extends RectResize.model {
   }
 }
 
-class CustomView extends RectResize.view {
+class CustomView extends RectNode {
   private getLabelShape() {
     const { model } = this.props;
     const { x, y, width, height } = model;
