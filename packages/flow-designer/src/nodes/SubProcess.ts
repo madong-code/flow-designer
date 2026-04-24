@@ -1,11 +1,10 @@
 // SubProcess.ts
-import { GraphModel, h } from "@logicflow/core";
-import { RectResize } from "@logicflow/extension";
+import { GraphModel, h, RectNode, RectNodeModel } from "@logicflow/core";
 import subProcessSvgStr from '../assets/images/subProcess.svg?raw'
 import { parseSvg } from '../tool'
 import { ColorEnum, NodeSizeEnum, NodeStateEnum } from "../types/enums";
 const paths = parseSvg(subProcessSvgStr)
-class SubProcessModel extends RectResize.model {
+class SubProcessModel extends RectNodeModel {
   constructor(data: any, graphModel: GraphModel) {
       super(data, graphModel)
       if (data.properties) {
@@ -34,7 +33,7 @@ class SubProcessModel extends RectResize.model {
   }
 }
 
-class SubProcessView extends RectResize.view {
+class SubProcessView extends RectNode {
   private getLabelShape() {
     const { model } = this.props;
     const { x, y, width, height } = model;
