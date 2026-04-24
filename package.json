@@ -31,8 +31,8 @@
     "packages"
   ],
   "dependencies": {
-    "@logicflow/core": "^2.0.9",
-    "@logicflow/extension": "^2.0.13",
+    "@logicflow/core": "^2.2.1",
+    "@logicflow/extension": "^2.2.1",
     "ant-design-vue": "4.x",
     "element-plus": "^2.7.8",
     "ingenious-flow-designer": "^1.0.4",
