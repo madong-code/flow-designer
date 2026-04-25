@@ -2,14 +2,15 @@
 import { ref } from 'vue';
 import AntdDemo from './components/HomeAntd.vue';
 import EpDemo from './components/HomeEp.vue';
+import HomePro from './components/HomePro.vue';
 
-const currentDemo = ref<'antd' | 'ep'>('ep');
+const currentDemo = ref<'antd' | 'ep' | 'pro'>('ep');
 </script>
 
 <template>
   <div class="demo-container">
     <div class="version-switch">
-      <h1>Flow Designer 双版本演示</h1>
+      <h1>Flow Designer 多版本演示</h1>
       <div class="buttons">
         <button
           :class="{ active: currentDemo === 'ep' }"
@@ -23,11 +24,18 @@ const currentDemo = ref<'antd' | 'ep'>('ep');
         >
           通用版本
         </button>
+        <button
+          :class="{ active: currentDemo === 'pro' }"
+          @click="currentDemo = 'pro'"
+        >
+          Pro 版本
+        </button>
       </div>
     </div>
     <div class="demo-content">
       <EpDemo v-if="currentDemo === 'ep'" />
-      <AntdDemo v-else />
+      <AntdDemo v-else-if="currentDemo === 'antd'" />
+      <HomePro v-else-if="currentDemo === 'pro'" />
     </div>
   </div>
 </template>
