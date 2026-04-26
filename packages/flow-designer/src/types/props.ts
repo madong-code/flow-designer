@@ -1,76 +1,105 @@
-import { PropType } from "vue"
-import { FDConfigData, FDThemeConfig, FDHighLightType, FDPatternItem, FDControlItem, FDFormType } from "."
+import { PropType } from 'vue';
+import type { VNode } from 'vue';
+import type { FDHighLightType, FDNodeConfig } from './index';
+import type { PropertyPanelMode } from '../ui/property-panel/types';
 
-/**
- * 组件属性
- */
-export const  IngeniousFlowDesignerProps = {
+export const IngeniousFlowDesignerProps = {
   value: {
-    type: Object as PropType<FDConfigData>,
-    default() {
-      return {}
-    }
+    type: Object as PropType<any>,
+    default: () => ({})
   },
-  theme: { // 高亮主题配置
-    type: Object as PropType<FDThemeConfig>,
-    default() {
-      return {
-        
-      }
-    }
-  },
-  highLight: { // 高亮数据
+  highLight: {
     type: Object as PropType<FDHighLightType>,
-      default() {
-      return {
-        
-      }
-    }
+    default: () => ({
+      history_node_names: [],
+      history_edge_names: [],
+      active_node_names: []
+    })
   },
-  initDndPanel: { // 是否初始化拖拽面板
-    type: Boolean,
+  nodeConfig: {
+    type: Array as PropType<FDNodeConfig[]>,
+    default: () => []
+  },
+  viewer: {
+    type: Boolean as PropType<boolean>,
+    default: false
+  },
+  width: {
+    type: [String, Number] as PropType<string | number>,
+    default: '100%'
+  },
+  height: {
+    type: [String, Number] as PropType<string | number>,
+    default: '100%'
+  },
+  theme: {
+    type: String as PropType<'default' | 'dark'>,
+    default: 'default'
+  },
+  initDndPanel: {
+    type: Boolean as PropType<boolean>,
     default: true
   },
-  dndPanel: { // 拖拽面板
-    type: Array as PropType<Array<FDPatternItem>>,
+  dndPanel: {
+    type: Array as PropType<Array<any>>,
+    default: () => []
   },
-  initControl: { // 是否初始化控制面板
-    type: Boolean,
+  initControl: {
+    type: Boolean as PropType<boolean>,
     default: true
   },
-  control: { // 控制面板
-    type: Array as PropType<Array<FDControlItem>>,
+  control: {
+    type: Array as PropType<Array<any>>,
+    default: () => []
   },
-  nodeClick: { // 节点点击事件
-    type: Function,
+  nodeClick: {
+    type: Function as PropType<(event: any) => void>,
+    default: null
   },
-  edgeClick: { // 边点击事件
-    type: Function,
+  edgeClick: {
+    type: Function as PropType<(event: any) => void>,
+    default: null
   },
-  drawerWidth: { // 抽屉宽度
-    type: [String,Number] as PropType<string | number>,
+  blankContextmenu: {
+    type: Function as PropType<(event: any) => void>,
+    default: null
+  },
+  drawerWidth: {
+    type: [String, Number] as PropType<string | number>,
     default: '600px'
   },
-  modalWidth: { // 弹窗宽度
-    type: [String,Number] as PropType<string | number>,
+  modalWidth: {
+    type: [String, Number] as PropType<string | number>,
     default: '60%'
   },
-  processForm: { // 流程表单配置
+  processForm: {
     type: Object as PropType<FDFormType>
   },
-  edgeForm: { // 边表单配置
+  edgeForm: {
     type: Object as PropType<FDFormType>
   },
-  defaultEdgeType: { // 默认边
-    type: String,
-    default: 'ingenious:transition'
+  defaultEdgeType: {
+    type: String as PropType<string>,
+    default: 'transition'
   },
-  typePrefix: { // 自定义节点/边类型前缀,如ingenious:task,ingenious:transition，只是ingenious:则为前辍
-    type: String,
+  typePrefix: {
+    type: String as PropType<string>,
     default: 'ingenious:'
-  },
-  viewer: { // 是否查看模式
-    type: Boolean,
-    default: false
   }
+};
+
+export interface FDFormItemType {
+  name: string;
+  label?: string;
+  component?: 'Input' | 'Select' | 'DatePicker' | 'InputNumber' | 'Switch' | 'Checkbox' | 'CheckboxGroup' | 'Radio' | 'RadioGroup' | 'Textarea' | 'Slider';
+  render?: (args: any) => VNode;
+  componentProps?: any;
+  slot?: string;
+  helpMessage?: string | Array<string>;
+  formItemProps?: any;
+}
+
+export interface FDFormType {
+  labelWidth?: string;
+  formItems: Array<FDFormItemType>;
 }

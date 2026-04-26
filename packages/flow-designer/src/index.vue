@@ -1,129 +1,147 @@
 <template>
-  <MDrawer ref="drawerRef" title="我是抽屉" :width="drawerWidth"></MDrawer>
-  <MModal ref="modalRef" title="我是弹窗" :width="modalWidth"></MModal>
+  <Drawer ref="drawerRef" :title="drawerTitle" :width="props.drawerWidth"></Drawer>
+  <Modal ref="modalRef" :title="modalTitle" :width="props.modalWidth"></Modal>
   <div ref="container" style="width: 100%;height:100%"></div>
 </template>
 <script lang="ts" setup>
 import { onMounted, ref, watch } from 'vue';
-
-const container = ref<HTMLElement>()
 import LogicFlow from "@logicflow/core";
 import "@logicflow/core/lib/style/index.css";
 import "@logicflow/extension/lib/style/index.css";
 import Flow from './plugins/flow';
 import './assets/styles/flow.css'
-import type {  FDHighLightType } from './types';
-import { IngeniousFlowDesignerProps } from './types/props'
+import type { FDHighLightType } from './types';
 import { NodeStateEnum } from './types/enums';
-import MDrawer from './ui/drawer';
-import MModal from './ui/modal';
+import { IngeniousFlowDesignerProps } from './types/props'
+import Drawer from './ui/drawer.vue';
+import Modal from './ui/modal.vue';
+
 const drawerRef = ref()
 const modalRef = ref()
+const drawerTitle = ref('节点属性')
+const modalTitle = ref('节点属性')
 const props = defineProps(IngeniousFlowDesignerProps)
+
 LogicFlow.use(Flow, {
   ...props,
   drawerRef,
   modalRef,
 });
+
 const emits = defineEmits(['update:value', 'on-init', 'on-render', 'on-save'])
 const lfInstance = ref();
 
-/**
- * 设置高亮数据
- * @param data 
- */
-const setHighLight = (data: FDHighLightType) =>{
-  if(!data) return;
+const setHighLight = (data: FDHighLightType) => {
+  if (!data) return;
   const lf = lfInstance.value;
-  if(!lf) return;
-  // 设置历史节点state属性为history
-  if(Array.isArray(data.history_node_names) && data.history_node_names.length) {
-    data.history_node_names.forEach(nodeId=>{
+  if (!lf) return;
+  if (Array.isArray(data.history_node_names) && data.history_node_names.length) {
+    data.history_node_names.forEach(nodeId => {
       lf.getNodeModelById(nodeId)?.setProperties({
         state: NodeStateEnum.history,
       });
     })
   }
-  // 设置历史边state属性为history
-  if(Array.isArray(data.history_edge_names) &&data.history_edge_names.length) {
-    data.history_edge_names.forEach(edgeId=>{
+  if (Array.isArray(data.history_edge_names) && data.history_edge_names.length) {
+    data.history_edge_names.forEach(edgeId => {
       lf.getEdgeModelById(edgeId)?.setProperties({
-      state: NodeStateEnum.history,
-    });
+        state: NodeStateEnum.history,
+      });
     })
   }
-  // 设置活跃节点state属性为active
-  if(Array.isArray(data.active_node_names) && data.active_node_names.length) {
-    data.active_node_names.forEach(nodeId=>{
+  if (Array.isArray(data.active_node_names) && data.active_node_names.length) {
+    data.active_node_names.forEach(nodeId => {
       lf.getNodeModelById(nodeId)?.setProperties({
         state: NodeStateEnum.active,
       });
     })
   }
 }
-/**
- * 自定义渲染
- * 1.默认渲染
- * 2.设置高亮属性
- * @param data 
- */
-const myRender = (data: any) =>{
+
+const myRender = (data: any) => {
   const lf = lfInstance.value;
-  if(!lf) return;
+  if (!lf) return;
   lf.render(data);
-  // 设置亮亮数据
   setHighLight(props.highLight)
-  // emits render事件
   emits('on-render', lf)
 }
+
 const isHistoryChange = ref(false)
-onMounted(()=>{
-  if(!container.value) return;
+
+onMounted(() => {
+  if (!container.value) return;
   lfInstance.value = new LogicFlow({
     container: container.value,
     grid: true,
-    isSilentMode: props.viewer
+    isSilentMode: props.viewer,
+    themeMode: props.theme,
+    zoomOptions: {
+      min: 0.1,
+      max: 2
+    }
   });
   const lf = lfInstance.value;
-  // emits初始化事件
   emits('on-init', lf)
   const { eventCenter } = lf.graphModel;
-  // 监听画布变化事件
-  eventCenter.on('history:change', ()=>{
+  eventCenter.on('history:change', () => {
     isHistoryChange.value = true
     emits('update:value', lf.getGraphData())
   })
-  // 监听自定义的update:graphModel事件
-  eventCenter.on('update:graphModel',()=>{
+  eventCenter.on('update:graphModel', () => {
     isHistoryChange.value = true
     emits('update:value', lf.getGraphData())
   })
-  // 监听自定义的update:graphData事件
-  eventCenter.on('update:graphData',(data: any) =>{
-    // emits('update:value', data)
+  eventCenter.on('update:graphData', (data: any) => {
     myRender(data)
   })
-  // 监听自定义的update:highlight事件
-  eventCenter.on('update:highlight',(data: any) =>{
+  eventCenter.on('update:highlight', (data: any) => {
     setHighLight(data)
   })
-  // 监听自定义的save事件
-  eventCenter.on('custom:save', (data: any) =>{
+  eventCenter.on('custom:save', (data: any) => {
     emits('on-save', data)
   })
   myRender(props.value)
 })
-watch(()=>props.value, (newVal)=>{
-  if(!isHistoryChange.value) {
+
+watch(() => props.value, (newVal) => {
+  if (!isHistoryChange.value) {
     myRender(newVal);
   }
   isHistoryChange.value = false
 }, {
   deep: true
 })
-watch(()=>props.highLight, (newVal)=>{
+
+watch(() => props.highLight, (newVal) => {
   setHighLight(newVal)
 }, {
   deep: true
 })
+
+watch(() => props.theme, (newVal) => {
+  if (lfInstance.value) {
+    lfInstance.value.setTheme({}, newVal);
+  }
+})
+
+
+
+watch(() => props.width, (newVal) => {
+  if (container.value) {
+    container.value.style.width = newVal;
+  }
+})
+
+watch(() => props.height, (newVal) => {
+  if (container.value) {
+    container.value.style.height = newVal;
+  }
+})
+
+const container = ref<HTMLElement>()
+
+defineExpose({
+  lfInstance,
+  drawerRef
+});
 </script>

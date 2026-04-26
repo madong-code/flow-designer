@@ -1,82 +1,98 @@
-
 import LogicFlow from '@logicflow/core';
-import { DndPanel, Control, Menu } from '@logicflow/extension';
-import StartSvg from './../assets/images/start.svg'
-import UserTaskSvg from './../assets/images/user-task.svg'
-import CustomSvg from './../assets/images/custom.svg'
-import EndSvg from './../assets/images/end.svg'
-import DecisionSvg from './../assets/images/decision.svg'
-import ForkSvg from './../assets/images/fork.svg'
-import JoinSvg from './../assets/images/join.svg'
-import SubProcessSvg from './../assets/images/subProcess.svg'
-import { FDControlItem, FDFormItemType, FDPatternItem } from '../types';
-import * as schema from './schema'
-import { NodeTypeEnum } from '../types/enums';
+import { DndPanel, Control, Menu, MiniMap, Snapshot } from '@logicflow/extension';
+import StartSvg from '../assets/images/panel-start.svg';
+import EndSvg from '../assets/images/panel-end.svg';
+import TaskSvg from '../assets/images/panel-task.svg';
+import DecisionSvg from '../assets/images/panel-decision.svg';
+import CustomSvg from '../assets/images/panel-custom.svg';
+import ForkSvg from '../assets/images/panel-fork.svg';
+import JoinSvg from '../assets/images/panel-join.svg';
+import SubProcessSvg from '../assets/images/panel-subprocess.svg';
+
 LogicFlow.use(DndPanel)
 LogicFlow.use(Control)
 LogicFlow.use(Menu)
+LogicFlow.use(MiniMap, {
+  width: 200,
+  height: 150,
+  showEdge: true,
+  isShowHeader: false,
+  isShowCloseIcon: true,
+})
+LogicFlow.use(Snapshot)
+
 const nodes = import.meta.glob('../nodes/*.ts',{
   eager: true
 })
 const edges = import.meta.glob('../edges/*.ts',{
   eager: true
 })
+
 class Flow {
-  dndPanel:Array<FDPatternItem> = []
+  dndPanel: any[] = []
+  miniMapVisible: boolean = false
   static pluginName = 'flow'
-  static defaultEdgeType = 'ingenious:transition'
-  defaultDndPanel: Array<FDPatternItem>= [
+  static defaultEdgeType = 'transition'
+  defaultDndPanel: any[] = [
     {
       type: 'start',
       text: '开始',
-      // label: '开始节点',
       icon: StartSvg,
+      className: 'dnd-start',
+      sort: 10
     },
     {
       type: 'task',
-      // label: '用户任务',
       text: '用户任务',
-      icon: UserTaskSvg
-    },
-    {
-      type: 'custom',
-      // label: '自定义任务',
-      text: '自定义任务',
-      icon: CustomSvg
+      icon: TaskSvg,
+      className: 'dnd-task',
+      sort: 20
     },
     {
       type: 'decision',
-      // label: '条件判断',
       text: '条件判断',
-      icon: DecisionSvg
+      icon: DecisionSvg,
+      className: 'dnd-decision',
+      sort: 30
     },
     {
       type: 'fork',
-      // label: '分支',
       text: '分支',
-      icon: ForkSvg
+      icon: ForkSvg,
+      className: 'dnd-fork',
+      sort: 40
     },
     {
       type: 'join',
-      // label: '合并',
       text: '合并',
-      icon: JoinSvg
+      icon: JoinSvg,
+      className: 'dnd-join',
+      sort: 50
     },
     {
-      type: 'sub_process',
-      // label: '子流程',
+      type: 'subProcess',
       text: '子流程',
-      icon: SubProcessSvg
+      icon: SubProcessSvg,
+      className: 'dnd-subprocess',
+      sort: 60
+    },
+    {
+      type: 'custom',
+      text: '自定义',
+      icon: CustomSvg,
+      className: 'dnd-custom',
+      sort: 70
     },
     {
       type: 'end',
       text: '结束',
-      // label: '结束节点',
       icon: EndSvg,
+      className: 'dnd-end',
+      sort: 80
     }
   ]
   props: any;
-  defaultControl: Array<FDControlItem> = [
+  defaultControl: any[] = [
     {
       key: 'zoom-out',
       iconClass: 'lf-control-zoomOut',
@@ -135,9 +151,6 @@ class Flow {
       text: '清空',
       onClick: () => {
         this.lf.clearData();
-        (this.props.processForm || schema.process)?.formItems?.forEach((item: FDFormItemType)=>{
-          delete this.lf.graphModel[item.name]
-        })
       }
     },
     {
@@ -147,8 +160,7 @@ class Flow {
       sort: 70,
       text: '查看',
       onClick: () => {
-        // 弹窗
-        this.props.modalRef.value?.show({
+        this.props.modalRef?.value?.show({
           type: 'see',
           graphData: this.lf.getGraphData(),
           lf: this.lf
@@ -162,8 +174,7 @@ class Flow {
       sort: 80,
       text: '导入',
       onClick: () => {
-        // 弹窗
-        this.props.modalRef.value?.show({
+        this.props.modalRef?.value?.show({
           type: 'import',
           lf: this.lf
         })
@@ -173,11 +184,10 @@ class Flow {
       key: 'highlight',
       iconClass: 'lf-control-highlight',
       title: '设置高亮数据',
-      sort: 80,
-      text: '设置高亮',
+      sort: 85,
+      text: '高亮',
       onClick: () => {
-        // 弹窗
-        this.props.modalRef.value?.show({
+        this.props.modalRef?.value?.show({
           type: 'highlight',
           lf: this.lf
         })
@@ -193,160 +203,244 @@ class Flow {
         const { eventCenter } = this.lf.graphModel;
         eventCenter.emit("custom:save", this.lf.getGraphData());
       }
+    },
+    {
+      key: 'minimap',
+      iconClass: 'lf-control-minimap',
+      title: '切换小地图',
+      sort: 100,
+      text: '小地图',
+      onClick: () => {
+        const miniMap = this.lf.extension.miniMap
+        if (miniMap) {
+          if (this.miniMapVisible) {
+            miniMap.hide()
+            this.miniMapVisible = false
+          } else {
+            miniMap.show()
+            miniMap.updatePosition({ right: 15, top: 70 })
+            this.miniMapVisible = true
+          }
+        }
+      }
     }
-  ];
+  ]
   lf: any;
   constructor(data: any){
     this.lf = data.lf;
     const props = data.props
     this.props = props
-    // 注册../node/*.ts下的所有节点
+    
+    // 注册节点和边，并添加类型前缀
     Object.keys(nodes).forEach((key) => {
       const node = (nodes[key] as any).default
-      if(props.typePrefix && !node.type.startsWith(props.typePrefix)) {
-        node.type = `${props.typePrefix}${node.type}`
+      if (node && node.type) {
+        if (props.typePrefix && !node.type.startsWith(props.typePrefix)) {
+          node.type = `${props.typePrefix}${node.type}`
+        }
+        this.lf.register(node)
+        console.log(`Registered node: ${node.type}`)
+      } else {
+        console.warn(`Node ${key} is invalid:`, node)
       }
-      this.lf.register(node)
     })
-    // 注册../edge/*.ts下的所有边
     Object.keys(edges).forEach((key) => {
       const edge = (edges[key] as any).default
-      if(props.typePrefix && !edge.type.startsWith(props.typePrefix)) {
-        edge.type = `${props.typePrefix}${edge.type}`
+      if (edge && edge.type) {
+        if (props.typePrefix && !edge.type.startsWith(props.typePrefix)) {
+          edge.type = `${props.typePrefix}${edge.type}`
+        }
+        this.lf.register(edge)
+      } else {
+        console.warn(`Edge ${key} is invalid:`, edge)
       }
-      this.lf.register(edge)
     })
-    // 预览模式时
-    if(props.viewer){
-      this.lf.extension.menu.setMenuConfig({
-        // nodeMenu: [],
-        // edgeMenu: []
-      })
-    } else {
-      // 设置右键菜单
-      this.lf.extension.menu.setMenuConfig({
-        nodeMenu: [
-          {
-            text: '删除',
-            callback: (node: any) => {
-              // node为该节点数据
-              this.lf.deleteNode(node.id)
-            }
-          }
-        ]
-      })
-    }
-    
-    // 拖拽面板追加类型前辍
-    this.defaultDndPanel = this.defaultDndPanel.map((item: FDPatternItem) => {
-      if(props.typePrefix && item.type && !item.type.startsWith(props.typePrefix)) {
-        item.type = `${props.typePrefix}${item.type}`
-      }
-      return item
-    })
+
+    // 设置默认边类型
     let defaultEdgeType = props.defaultEdgeType || Flow.defaultEdgeType
-    if(props.typePrefix && !defaultEdgeType.startsWith(props.typePrefix)){
+    if (props.typePrefix && !defaultEdgeType.startsWith(props.typePrefix)) {
       defaultEdgeType = `${props.typePrefix}${defaultEdgeType}`
     }
     this.lf.setDefaultEdgeType(defaultEdgeType)
-    if(props.initDndPanel !== false && props.viewer !==true) {
-      // 如果type相等，则替换属性，否则就追加
-      const newDndPanel: Array<FDPatternItem> = [...this.defaultDndPanel]
+
+    // 初始化拖拽面板
+    if (props.initDndPanel !== false && props.viewer !== true) {
+      // 拖拽面板追加类型前辍
+      const defaultDndPanelWithPrefix = this.defaultDndPanel.map((item: any) => {
+        if (props.typePrefix && item.type && !item.type.startsWith(props.typePrefix)) {
+          return {
+            ...item,
+            type: `${props.typePrefix}${item.type}`
+          }
+        }
+        return item
+      })
+      
+      const newDndPanel: any[] = [...defaultDndPanelWithPrefix]
       if(props.dndPanel && props.dndPanel.length > 0) {
-        props.dndPanel.forEach((item: FDPatternItem) => {
+        props.dndPanel.forEach((item: any) => {
           const index = newDndPanel.findIndex((i) => i.type === item.type)
           if(index > -1) {
             if(item.hide === true) {
-              // 隐藏，则删除
               newDndPanel.splice(index, 1)
             } else {
-              // 覆盖属性
               newDndPanel[index] = {
                 ...newDndPanel[index],
                 ...item,
               }
             }
-
           } else {
             newDndPanel.push(item)
           }
         })
       }
-      // 对newDndPanel进行排序，以sort属性正序排序
-      newDndPanel.sort((a:FDPatternItem, b: FDPatternItem) => {
+      newDndPanel.sort((a: any, b: any) => {
         return (a.sort === undefined ? 99: a.sort) - (b.sort === undefined ? 99: b.sort)
       })
       this.initDndPanel(newDndPanel)
     }
-    if(props.initControl !== false) {
-      // 如果key相等，则替换属性，否则就追加
-      const newControl: Array<FDControlItem> = [...this.defaultControl]
+
+    // 初始化控制面板
+    if (props.initControl !== false) {
+      const newControl: any[] = [...this.defaultControl]
       if(props.control && props.control.length > 0) {
-        props.control.forEach((item: FDControlItem) => {
+        props.control.forEach((item: any) => {
           const index = newControl.findIndex((i) => i.key === item.key)
           if(index > -1) {
             if(item.hide === true) {
-              // 隐藏，则删除
               newControl.splice(index, 1)
             } else {
-              // 覆盖属性
               newControl[index] = {
                 ...newControl[index],
                 ...item,
               }
             }
-
           } else {
             newControl.push(item)
           }
         })
       }
-      // 对newDndPanel进行排序，以sort属性正序排序
-      newControl.sort((a:FDControlItem, b: FDControlItem) => {
+      newControl.sort((a: any, b: any) => {
         return (a.sort === undefined ? 99: a.sort) - (b.sort === undefined ? 99: b.sort)
       })
       this.initControl(newControl.filter(item=>{
         if(props.viewer === true) {
-          // 只读模式，隐藏部分操作
-          return !['undo','redo','clear','see','import','highlight','save'].includes(item.key as any)
+          return !['undo','redo','clear','save','see','import','highlight'].includes(item.key)
         }
         return true
       }))
     } else {
       this.lf.extension.control.controlItems = []
     }
-    const lf = this.lf;
-    lf.adapterIn = (userData: any) =>{
-      // 绑定name和displayName到graphModel
-      // lf.graphModel.name = userData.name
-      // lf.graphModel.displayName = userData.displayName
-      (props.processForm || schema.process)?.formItems?.forEach((item: FDFormItemType)=>{
-        lf.graphModel[item.name] = userData[item.name]
+
+    if(props.viewer) {
+      this.lf.extension.menu.setMenuConfig({})
+    } else {
+      this.lf.on('blank:contextmenu', (e: any) => {
+        if (e.preventDefault) {
+          e.preventDefault();
+        }
+        
+        // 优先调用用户传入的blankContextmenu方法
+        if (props.blankContextmenu && typeof props.blankContextmenu === 'function') {
+          const processData: any = {};
+          const flowFields = ['name', 'display_name', 'key', 'version', 'expire_time', 'instance_url', 'instance_no_class', 'pre_interceptors', 'post_interceptors', 'formType', 'customFormConfig'];
+          flowFields.forEach(field => {
+            if (this.lf.graphModel[field] !== undefined) {
+              processData[field] = this.lf.graphModel[field];
+            }
+          });
+          
+          // 调用用户传入的blankContextmenu方法
+          props.blankContextmenu({
+            data: {
+              type: 'process',
+              lf: this.lf,
+              properties: processData
+            }
+          });
+        } else {
+          // 如果用户没有传入blankContextmenu方法，检查dndPanel中是否有type为'process'的配置
+          const processData: any = {};
+          const flowFields = ['name', 'display_name', 'key', 'version', 'expire_time', 'instance_url', 'instance_no_class', 'pre_interceptors', 'post_interceptors', 'formType', 'customFormConfig'];
+          flowFields.forEach(field => {
+            if (this.lf.graphModel[field] !== undefined) {
+              processData[field] = this.lf.graphModel[field];
+            }
+          });
+
+          // 检查dndPanel中是否有type为'process'的配置
+          const dndPanel = props.dndPanel;
+          const processConfig = dndPanel?.find((item: any) => item.type === 'process');
+          if (processConfig) {
+            // 调用process配置的nodeClick方法
+            if (processConfig.nodeClick) {
+              processConfig.nodeClick({
+                data: {
+                  type: 'process',
+                  lf: this.lf,
+                  properties: processData
+                }
+              });
+            }
+          } else if (this.props.drawerRef?.value?.show) {
+            // 使用内置的流程设置面板
+            this.props.drawerRef.value.show({
+              type: 'process',
+              lf: this.lf,
+              properties: processData
+            });
+          }
+        }
+      });
+
+      this.lf.extension.menu.setMenuConfig({
+        nodeMenu: [
+          {
+            text: '删除',
+            callback: (node: any) => {
+              this.lf.deleteNode(node.id)
+            }
+          }
+        ],
+        graphMenu: []
       })
-      return userData;
     }
-    lf.adapterOut = (userData: any) =>{
-      // console.log('adapterOut', userData)
-      // 从graphModel取出name和displayName
-      const processData : any= {};
-      (props.processForm || schema.process)?.formItems?.forEach((item: FDFormItemType)=>{
-        processData[item.name] = lf.graphModel[item.name]
-      })
+
+    const lf = this.lf;
+
+    lf.adapterIn = (userData: any) => {
+      const flowFields = ['name', 'display_name', 'key', 'version', 'expire_time', 'instance_url', 'instance_no_class', 'pre_interceptors', 'post_interceptors', 'formType', 'customFormConfig'];
+      flowFields.forEach(field => {
+        if (userData[field] !== undefined) {
+          lf.graphModel[field] = userData[field];
+        }
+      });
+      return userData;
+    };
+
+    lf.adapterOut = (userData: any) => {
+      const processData: any = {};
+      const flowFields = ['name', 'display_name', 'key', 'version', 'expire_time', 'instance_url', 'instance_no_class', 'pre_interceptors', 'post_interceptors', 'formType', 'customFormConfig'];
+      flowFields.forEach(field => {
+        if (lf.graphModel[field] !== undefined) {
+          processData[field] = lf.graphModel[field];
+        }
+      });
       return {
         ...userData,
         ...processData
       };
-    }
+    };
+
     lf.graphModel.props = props;
-    // 事件处理优先级：dndPanel.nodeClick>props.nodeClick>defaultNodeClick
     const { eventCenter } = lf.graphModel;
-    // 节点事件
     eventCenter.on('node:click', (event: any) => {
       if(props.viewer === true) {
         return
       }
       const shapeList = this.dndPanel
-      const index = shapeList.findIndex((item: FDPatternItem)=>item.type === event.data.type)
+      const index = shapeList.findIndex((item: any)=>item.type === event.data.type)
       let nodeClick = props.nodeClick
       if(index>=-1) {
         nodeClick = shapeList[index]?.nodeClick || props.nodeClick
@@ -354,14 +448,40 @@ class Flow {
       if(nodeClick && typeof nodeClick === 'function') {
         nodeClick(event)
       } else {
-        props.drawerRef.value?.show({
-          ...event,
-          patternItem: shapeList[index],
-          lf
-        })
+        const nodeData = {
+          id: event.data.id,
+          type: event.data.type,
+          label: event.data.text?.value || event.data.text || '',
+          properties: {
+            ...event.data.properties
+          }
+        };
+
+        const nodeConfig = props.nodeConfig?.find((config: any) => config.type === event.data.type);
+        let customPanel = props.customPanel;
+        let useExternalPanel = false;
+
+        if (nodeConfig) {
+          if (nodeConfig.customPanel) {
+            customPanel = nodeConfig.customPanel;
+          }
+        }
+
+        const patternItem = shapeList[index];
+        if (patternItem && patternItem.form) {
+          customPanel = patternItem.form;
+          useExternalPanel = true;
+        }
+
+        if (this.props.drawerRef.value?.show) {
+          this.props.drawerRef.value.show({
+            ...nodeData,
+            patternItem: patternItem,
+            lf
+          }, customPanel, useExternalPanel ? 'external' : 'build_in');
+        }
       }
     })
-    // 边事件
     eventCenter.on('edge:click', (event: any) => {
       if(props.viewer === true) {
         return
@@ -370,52 +490,24 @@ class Flow {
       if(edgeClick && typeof edgeClick === 'function') {
         edgeClick(event)
       } else {
-        props.drawerRef.value?.show({
+        this.props.drawerRef.value?.show({
           ...event,
-          patternItem: {
-            form: props.edgeForm || schema.edge
-          },
+          patternItem: {},
           lf
         })
       }
     })
-    // 画布事件
-    eventCenter.on('blank:contextmenu', (event: any) =>{
-      if(props.viewer === true) {
-        return
-      }
-      const processData : any= {};
-      (props.processForm || schema.process)?.formItems?.forEach((item: FDFormItemType)=>{
-        processData[item.name] = lf.graphModel[item.name]
-      })
-      props.drawerRef.value?.show({
-        ...event,
-        data: {
-          type: 'process',
-          properties: processData
-        },
-        patternItem: {
-          form: props.processForm || schema.process
-        },
-        lf
-      })
-    })
+
   }
   initDndPanel(data: any){
     this.lf.extension.dndPanel.setPatternItems(data)
     this.dndPanel = data || []
-    this.dndPanel.forEach(item=>{
-      if(item.type && !item.form) {
-        let type: NodeTypeEnum = item.type as NodeTypeEnum
-        if(this.props.typePrefix) {
-          type = type.replace(this.props.typePrefix, '') as NodeTypeEnum
-        }
-        item.form = schema[type]
-      }
-    })
   }
   initControl(data: any){
-    this.lf.extension.control.controlItems = data || []
+    const control = this.lf?.extension?.control
+    if (control && control.controlItems) {
+      control.controlItems = data || []
+    }
   }
 }
 export default Flow

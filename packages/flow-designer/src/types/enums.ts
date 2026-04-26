@@ -1,26 +1,20 @@
-/**
- * 颜色枚举
- */
 export enum ColorEnum {
-  primaryColor = '#3068EC', // 主题色
-  edgePrimaryColor = '#3068EC', // 边主题色
-  activeColor = '#FA7E55', // 进行时节点颜色
-  historyColor = '#28C7A3', // 历史节点/边颜色
-  backgroundColor = '#FFFFFF' // 画布背景颜色
+  primaryColor = '#3068EC',
+  edgePrimaryColor = '#3068EC',
+  activeColor = '#FA7E55',
+  historyColor = '#28C7A3',
+  errorColor = '#f56c6c',
+  successColor = '#67c23a',
+  backgroundColor = '#FFFFFF'
 }
 
-/**
- * 节点状态枚举
- */
 export enum NodeStateEnum {
   history = 'history',
   active = 'active',
+  error = 'error',
   normal = 'normal'
 }
 
-/**
- * 节点类型枚举
- */
 export enum NodeTypeEnum {
   start = 'start',
   end = 'end',
@@ -33,11 +27,7 @@ export enum NodeTypeEnum {
   custom = 'custom'
 }
 
-
-/**
- * 节点默认大小
- */
 export enum NodeSizeEnum {
-  width = 120,  // 默认宽度
-  height = 40   // 默认高度
+  width = 120,
+  height = 40
 }
