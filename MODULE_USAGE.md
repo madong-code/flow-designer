@@ -1,11 +1,11 @@
-# Flow Designer Pro 模块使用文档
+# Flow Designer v2 模块使用文档
 
 ## 1. 项目结构
 
-Flow Designer Pro 是一个基于 Vue 3 + TypeScript 开发的工作流设计器组件，提供了丰富的节点类型和自定义能力。项目结构如下：
+Flow Designer v2 是一个基于 Vue 3 + TypeScript 开发的工作流设计器组件，提供了丰富的节点类型和自定义能力。项目结构如下：
 
 ```
-flow-designer-1/
+flow-designer/
 ├── examples/              # 示例代码
 │   ├── components/        # 示例组件
 │   │   ├── common/        # 公共组件
